@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congress Invitation Maker | Borabanda Division</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --congress-orange: #FF9933;
+            --congress-green: #138808;
+            --congress-blue: #000080;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card-container {
+            aspect-ratio: 1 / 1.414;
+            transition: all 0.3s ease;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            .card-container {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <div class="min-h-screen p-4 md:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            
+            <!-- Editor Panel -->
+            <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200 no-print">
+                <div class="flex items-center gap-2 mb-6 border-b pb-4">
+                    <i data-lucide="edit-3" class="text-orange-600"></i>
+                    <h2 class="text-xl font-bold">Invitation Editor</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Party Division</label>
+                            <input type="text" id="in-org" value="BORABANDA DIVISION CONGRESS PARTY" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Youth President</label>
+                            <input type="text" id="in-president" value="Vinay Pesingi" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Event Title</label>
+                        <input type="text" id="in-title" value="Youth Leadership & Public Grievance Meet" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Chief Guest / MLA</label>
+                        <input type="text" id="in-mla" value="Hon'ble Shri. [MLA Name], MLA" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Special Guest</label>
+                            <input type="text" id="in-guest1" value="Shri. [Chief Guest Name]" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Guest of Honor</label>
+                            <input type="text" id="in-guest2" value="Smt. [Guest Name]" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Date</label>
+                            <input type="text" id="in-date" value="November 14, 2024" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Time</label>
+                            <input type="text" id="in-time" value="11:00 AM onwards" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Venue</label>
+                        <input type="text" id="in-venue" value="Congress Bhavan, Borabanda Division, Hyderabad" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wider">Contact Number</label>
+                        <input type="text" id="in-contact" value="+91 [Your Phone Number]" class="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                    </div>
+
+                    <div class="pt-6">
+                        <button onclick="window.print()" class="w-full bg-gradient-to-r from-orange-600 to-green-700 hover:opacity-90 text-white font-black py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-3 shadow-xl uppercase tracking-widest text-sm">
+                            <i data-lucide="printer"></i>
+                            Generate & Print
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="flex flex-col items-center print-container">
+                <div class="mb-6 flex gap-4 no-print">
+                    <span class="flex items-center gap-1 text-xs font-bold text-slate-500 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-200 uppercase tracking-tighter">
+                        <i data-lucide="info" class="w-3 h-3"></i> Live Card View
+                    </span>
+                </div>
+                
+                <div id="invitation-card" class="card-container relative bg-white shadow-2xl rounded-sm overflow-hidden p-1 bg-gradient-to-b from-[#FF9933] via-white to-[#138808] w-full max-w-[520px]">
+                    
+                    <!-- Main Content Area -->
+                    <div class="h-full w-full bg-white relative overflow-hidden flex flex-col items-center justify-between p-8 md:p-12 border-[1px] border-slate-100">
+                        
+                        <!-- Watermarks & Decor -->
+                        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#FF9933]/10 via-white to-transparent opacity-50 pointer-events-none"></div>
+                        
+                        <!-- Hand Symbol Background -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none p-20 opacity-[0.04]">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Indian_National_Congress_hand_symbol.svg/1200px-Indian_National_Congress_hand_symbol.svg.png" alt="" class="w-full h-auto max-w-[300px]">
+                        </div>
+
+                        <!-- Corner Accents -->
+                        <div class="absolute top-6 left-6 w-12 h-12 border-t-2 border-l-2 border-[#FF9933]"></div>
+                        <div class="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-[#FF9933]"></div>
+                        <div class="absolute bottom-6 left-6 w-12 h-12 border-b-2 border-l-2 border-[#138808]"></div>
+                        <div class="absolute bottom-6 right-6 w-12 h-12 border-b-2 border-r-2 border-[#138808]"></div>
+
+                        <!-- Header -->
+                        <div class="z-10 text-center space-y-2 w-full">
+                            <div class="flex items-center justify-center gap-3 mb-4">
+                                <div class="h-[1px] w-12 bg-[#FF9933]"></div>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Indian_National_Congress_hand_symbol.svg/100px-Indian_National_Congress_hand_symbol.svg.png" class="w-8 h-8" alt="INC">
+                                <div class="h-[1px] w-12 bg-[#138808]"></div>
+                            </div>
+                            <h2 class="text-[10px] font-black tracking-[0.4em] text-slate-400 uppercase">Indian National Congress</h2>
+                            <h1 id="out-org" class="text-lg md:text-xl font-serif font-black text-slate-900 leading-tight border-b-2 border-[#FF9933]/30 pb-3 mt-2 uppercase">
+                                BORABANDA DIVISION CONGRESS PARTY
+                            </h1>
+                            <p class="text-[10px] font-black text-blue-900 tracking-[0.3em] uppercase mt-2">Youth Congress</p>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="z-10 text-center space-y-4 my-4">
+                            <p class="font-serif italic text-slate-600 text-sm md:text-base">The Youth President & Party Workers</p>
+                            <p class="text-[9px] uppercase font-bold text-slate-400 tracking-widest leading-relaxed px-6">
+                                Most respectfully invite you to participate in the upcoming
+                            </p>
+                            <div class="relative inline-block px-4">
+                                <h3 id="out-title" class="text-xl md:text-2xl font-serif font-black text-slate-900 leading-tight">
+                                    Youth Leadership & Public Grievance Meet
+                                </h3>
+                                <div class="flex justify-center mt-3 gap-1">
+                                    <div class="h-[3px] w-10 bg-[#FF9933]"></div>
+                                    <div class="h-[3px] w-10 bg-slate-100"></div>
+                                    <div class="h-[3px] w-10 bg-[#138808]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guests Section -->
+                        <div class="z-10 w-full space-y-6">
+                            <div class="text-center">
+                                <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-2">Presided by Chief Guest</span>
+                                <div class="bg-slate-50 border-y border-slate-100 py-3">
+                                    <p id="out-mla" class="text-xl md:text-2xl font-serif font-bold text-slate-900">
+                                        Hon'ble Shri. [MLA Name], MLA
+                                    </p>
+                                    <p class="text-[9px] font-black text-blue-800 uppercase tracking-widest mt-1">Member of Legislative Assembly</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 px-4">
+                                <div class="text-center">
+                                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Special Guest</span>
+                                    <p id="out-guest1" class="text-xs font-bold text-slate-800 leading-tight">Shri. [Chief Guest Name]</p>
+                                </div>
+                                <div class="text-center">
+                                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Guest of Honor</span>
+                                    <p id="out-guest2" class="text-xs font-bold text-slate-800 leading-tight">Smt. [Guest Name]</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event Details -->
+                        <div class="z-10 w-full grid grid-cols-3 bg-[#138808]/5 py-4 border-y border-[#138808]/10 my-4">
+                            <div class="flex flex-col items-center gap-1 border-r border-slate-200 px-1">
+                                <i data-lucide="calendar" class="w-4 h-4 text-[#FF9933]"></i>
+                                <p id="out-date" class="text-[9px] font-black text-slate-900 uppercase">Nov 14, 2024</p>
+                            </div>
+                            <div class="flex flex-col items-center gap-1 border-r border-slate-200 px-1">
+                                <i data-lucide="clock" class="w-4 h-4 text-blue-900"></i>
+                                <p id="out-time" class="text-[9px] font-black text-slate-900 uppercase text-center">11:00 AM ONWARDS</p>
+                            </div>
+                            <div class="flex flex-col items-center gap-1 px-1">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-[#138808]"></i>
+                                <p id="out-venue" class="text-[8px] font-bold text-slate-700 leading-tight text-center">Congress Bhavan, Hyderabad</p>
+                            </div>
+                        </div>
+
+                        <!-- Signature -->
+                        <div class="z-10 text-center w-full mt-2">
+                            <p class="text-[10px] text-slate-500 italic mb-1 tracking-wide">In the service of the people,</p>
+                            <p id="out-president" class="text-xl md:text-2xl font-serif font-black text-slate-900 leading-none mb-1">Vinay Pesingi</p>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] font-black text-blue-900 uppercase tracking-[0.4em]">Youth President</span>
+                                <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-1">Borabanda Division, Hyderabad</p>
+                            </div>
+                            
+                            <div class="mt-4 flex justify-center gap-4 border-t border-slate-50 pt-4">
+                                <div class="text-right border-r border-slate-100 pr-4">
+                                    <span class="text-[7px] font-black text-slate-400 uppercase block">Contact</span>
+                                    <p id="out-contact" class="text-[9px] font-bold text-slate-800">+91 00000 00000</p>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-[7px] font-black text-slate-400 uppercase block">RSVP</span>
+                                    <p class="text-[9px] font-bold text-slate-800">Borabanda Youth Congress</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mapping inputs to their respective output elements
+        const mappings = {
+            'in-org': 'out-org',
+            'in-president': 'out-president',
+            'in-title': 'out-title',
+            'in-mla': 'out-mla',
+            'in-guest1': 'out-guest1',
+            'in-guest2': 'out-guest2',
+            'in-date': 'out-date',
+            'in-time': 'out-time',
+            'in-venue': 'out-venue',
+            'in-contact': 'out-contact'
+        };
+
+        // Add event listeners to all inputs
+        Object.entries(mappings).forEach(([inputId, outputId]) => {
+            const input = document.getElementById(inputId);
+            const output = document.getElementById(outputId);
+
+            if (input && output) {
+                // Initial sync
+                output.innerText = input.value;
+
+                // Sync on change
+                input.addEventListener('input', (e) => {
+                    output.innerText = e.target.value;
+                    
+                    // Small visual feedback for active editing
+                    output.classList.add('text-orange-600');
+                    setTimeout(() => output.classList.remove('text-orange-600'), 500);
+                });
+            }
+        });
+
+        // Handle Print functionality with specific browser tweaks
+        window.onbeforeprint = () => {
+            console.log('Preparing invitation for print...');
+        };
+    </script>
+</body>
+</html>
